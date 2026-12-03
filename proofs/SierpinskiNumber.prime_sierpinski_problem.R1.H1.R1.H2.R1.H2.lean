@@ -2,26 +2,18 @@ import OMAReductions.R_SierpinskiNumber_prime_sierpinski_problem_R1_H1_R1_H2_R1
 
 namespace ModCertificates
 
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 400000000 in
-private def modularPower (m a : ℕ) : ℕ → ℕ :=
+def modularPower (m a : ℕ) : ℕ → ℕ :=
   Nat.binaryRec 1 (fun b _ x => (x * x * (if b then a else 1)) % m)
 
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 400000000 in
-private def squareChain (m : ℕ) : ℕ → ℕ → ℕ
+def squareChain (m : ℕ) : ℕ → ℕ → ℕ
   | 0, x => x
   | t + 1, x => squareChain m t ((x * x) % m)
 
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 400000000 in
-private theorem cast_mod {d m : ℕ} (hd : d ∣ m) (x : ℕ) :
+theorem cast_mod {d m : ℕ} (hd : d ∣ m) (x : ℕ) :
     ((x % m : ℕ) : ZMod d) = x := by
   rw [ZMod.natCast_eq_natCast_iff', Nat.mod_mod_of_dvd _ hd]
 
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 400000000 in
-private theorem cast_modularPower {d m : ℕ} (hd : d ∣ m) (a k : ℕ) :
+theorem cast_modularPower {d m : ℕ} (hd : d ∣ m) (a k : ℕ) :
     ((modularPower m a k : ℕ) : ZMod d) = (a : ZMod d) ^ k := by
   induction k using Nat.binaryRec with
   | zero => simp [modularPower]
@@ -37,9 +29,7 @@ private theorem cast_modularPower {d m : ℕ} (hd : d ∣ m) (a k : ℕ) :
       rw [ih]
       cases b <;> simp [Nat.bit, two_mul, pow_add, mul_assoc]
 
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 400000000 in
-private theorem cast_squareChain {d m : ℕ} (hd : d ∣ m) (t x : ℕ) :
+theorem cast_squareChain {d m : ℕ} (hd : d ∣ m) (t x : ℕ) :
     ((squareChain m t x : ℕ) : ZMod d) = (x : ZMod d) ^ (2 ^ t) := by
   induction t generalizing x with
   | zero => simp [squareChain]
@@ -47,9 +37,7 @@ private theorem cast_squareChain {d m : ℕ} (hd : d ∣ m) (t x : ℕ) :
     rw [squareChain, ih, cast_mod hd, Nat.cast_mul, ← pow_two, ← pow_mul,
       pow_succ']
 
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 400000000 in
-private theorem prime_of_certificate (k t a : ℕ) (hk : 0 < k) (hsize : k < 2 ^ (t + 1))
+theorem prime_of_certificate (k t a : ℕ) (hk : 0 < k) (hsize : k < 2 ^ (t + 1))
     (hc : let m := k * 2 ^ (t + 1) + 1
           squareChain m t (modularPower m a k) + 1 = m) :
     (k * 2 ^ (t + 1) + 1).Prime := by
@@ -113,7 +101,7 @@ private theorem prime_of_certificate (k t a : ℕ) (hk : 0 < k) (hsize : k < 2 ^
 
 
 /-- Kernel-checkable exponents for this coefficient tier. -/
-private def expW : ℕ → ℕ
+def expW : ℕ → ℕ
   | 383 => 6393
   | 8543 => 5793
   | 25339 => 4438
@@ -149,15 +137,13 @@ private def expW : ℕ → ℕ
   | _ => 0
 
 /-- The certificate data needed by `prime_of_certificate` for coefficient `k`. -/
-private def certOk (k : ℕ) : Prop :=
+def certOk (k : ℕ) : Prop :=
   let t := expW k - 1
   let m := k * 2 ^ (t + 1) + 1
   0 < k ∧ 0 < expW k ∧ k < 2 ^ (t + 1) ∧
     squareChain m t (modularPower m 3 k) + 1 = m
 
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 400000000 in
-private theorem primeCert (k : ℕ) (h : certOk k) : (k * 2 ^ expW k + 1).Prime := by
+theorem primeCert (k : ℕ) (h : certOk k) : (k * 2 ^ expW k + 1).Prime := by
   dsimp [certOk] at h
   obtain ⟨hk0, hn0, hsize, hc⟩ := h
   have hs : expW k - 1 + 1 = expW k := Nat.sub_add_cancel hn0
@@ -173,9 +159,9 @@ set_option maxRecDepth 50000 in
 set_option maxHeartbeats 400000000 in
 theorem OMA.solution : OMA.R_SierpinskiNumber_prime_sierpinski_problem_R1_H1_R1_H2_R1.H2 := by
   intro k hk
-  refine ⟨expW k, ?_, ?_⟩
-  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
-    rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-  · exact primeCert k (by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
-      rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> dsimp [certOk] <;> decide +kernel)
+  have hpair : ∃ h : expW k ≤ 8192, certOk k := by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact ⟨by decide, by dsimp [certOk]; decide +kernel⟩
+  obtain ⟨hb, hc⟩ := hpair
+  exact ⟨expW k, hb, primeCert k hc⟩

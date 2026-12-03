@@ -15,17 +15,17 @@ namespace DirectedFuncoid
 
 open Set Filter OMA.S_opg_a_funcoid_related_to_directed_topological_spaces
 
-private def coord (n : ℕ) : EReal := ((n : ℝ) : EReal)
-private def point (n : ℕ) : EReal := coord (2*n+1)
-private def leftEnd (n : ℕ) : EReal := coord (2*n)
+ def coord (n : ℕ) : EReal := ((n : ℝ) : EReal)
+ def point (n : ℕ) : EReal := coord (2*n+1)
+ def leftEnd (n : ℕ) : EReal := coord (2*n)
 
-private theorem coord_lt {n m : ℕ} : coord n < coord m ↔ n < m := by simp [coord]
-private theorem coord_le {n m : ℕ} : coord n ≤ coord m ↔ n ≤ m := by simp [coord]
+ theorem coord_lt {n m : ℕ} : coord n < coord m ↔ n < m := by simp [coord]
+ theorem coord_le {n m : ℕ} : coord n ≤ coord m ↔ n ≤ m := by simp [coord]
 
-private def F (U V : Set EReal) : Prop :=
+ def F (U V : Set EReal) : Prop :=
   ∃ᶠ n : ℕ in atTop, point n ∈ U ∧ point n ∈ closure V
 
-private theorem F_funcoid : IsFuncoid F := by
+ theorem F_funcoid : IsFuncoid F := by
   refine ⟨?_,?_,?_,?_⟩
   · intro V; simp [F]
   · intro U; simp [F]
@@ -34,35 +34,34 @@ private theorem F_funcoid : IsFuncoid F := by
   · intro U V V'
     simp only [F,closure_union,mem_union,and_or_left,frequently_or_distrib]
 
-private theorem F_topology (U V : Set EReal) (h : F U V) : R U V := by
+ theorem F_topology (U V : Set EReal) (h : F U V) : R U V := by
   obtain ⟨n,hn⟩ := h.exists
   exact ⟨point n,hn⟩
 
-private theorem F_order (U V : Set EReal) (h : F U V) :
-    OMA.S_opg_a_funcoid_related_to_directed_topological_spaces.ge U V := by
+ theorem F_order (U V : Set EReal) (h : F U V) :
+    ge U V := by
   obtain ⟨n,hn⟩ := h.exists
   obtain ⟨m,hm,_,hc⟩ := frequently_atTop.mp h (n+1)
   have above : point n < point m := coord_lt.mpr (by omega)
   obtain ⟨y,hy,hV⟩ := mem_closure_iff.mp hc (Ioi (point n)) isOpen_Ioi above
   exact ⟨point n,hn.1,y,hV,le_of_lt hy⟩
 
-private def intervals : Set EReal := ⋃ n : ℕ, Ioo (leftEnd n) (point n)
-private def singles : Set (Set EReal) := range (fun n : ℕ => {point n})
+ def intervals : Set EReal := ⋃ n : ℕ, Ioo (leftEnd n) (point n)
+ def singles : Set (Set EReal) := range (fun n : ℕ => {point n})
 
-private theorem limit_point (n : ℕ) : point n ∈ closure intervals := by
+ theorem limit_point (n : ℕ) : point n ∈ closure intervals := by
   have h : leftEnd n < point n := coord_lt.mpr (by omega)
   apply closure_mono (subset_iUnion (fun k : ℕ => Ioo (leftEnd k) (point k)) n)
   rw [closure_Ioo h.ne]
   exact ⟨h.le,le_rfl⟩
 
-private theorem union_hit : funcoidMeet R OMA.S_opg_a_funcoid_related_to_directed_topological_spaces.ge
-    (⋃₀ singles) intervals := by
+ theorem union_hit : funcoidMeet R ge (⋃₀ singles) intervals := by
   refine ⟨F,F_funcoid,F_topology,F_order,?_⟩
   apply Frequently.of_forall
   intro n
   exact ⟨mem_sUnion.mpr ⟨{point n},⟨n,rfl⟩,rfl⟩,limit_point n⟩
 
-private theorem upper_gap (n : ℕ) :
+ theorem upper_gap (n : ℕ) :
     point n ∉ closure (intervals ∩ Ici (point n)) := by
   intro hc
   have gap : point n < leftEnd (n+1) := coord_lt.mpr (by omega)
@@ -74,8 +73,8 @@ private theorem upper_gap (n : ℕ) :
   · have h : leftEnd (n+1) ≤ leftEnd k := coord_le.mpr (by omega)
     exact (not_lt_of_ge (h.trans hklo.le)) hy
 
-private theorem singleton_miss (n : ℕ) :
-    ¬ funcoidMeet R OMA.S_opg_a_funcoid_related_to_directed_topological_spaces.ge {point n} intervals := by
+ theorem singleton_miss (n : ℕ) :
+    ¬ funcoidMeet R ge {point n} intervals := by
   rintro ⟨h,hh,ht,ho,hrel⟩
   have split : intervals = (intervals ∩ Iio (point n)) ∪ (intervals ∩ Ici (point n)) := by
     ext y; simp only [mem_union,mem_inter_iff,mem_Iio,mem_Ici]
@@ -96,7 +95,7 @@ private theorem singleton_miss (n : ℕ) :
 
 end DirectedFuncoid
 
-open DirectedFuncoid OMA.S_opg_a_funcoid_related_to_directed_topological_spaces
+open DirectedFuncoid
 
 theorem OMA.disproof : ¬ (type_of% @OMA.S_opg_a_funcoid_related_to_directed_topological_spaces.main) := by
   intro h

@@ -1,4 +1,5 @@
 import OMAReductions.R_Erdos950_erdos_950_parts_iii_R1
+open Finset Real
 
 /-!
 # Erdos 950 (iii), bridge step H1

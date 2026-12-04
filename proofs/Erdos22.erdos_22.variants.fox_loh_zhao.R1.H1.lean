@@ -51,18 +51,11 @@ private def ip {d : ℕ} (x y : Fin d → ℤ) : ℝ :=
 private def normSq {d : ℕ} (x : Fin d → ℤ) : ℝ :=
   ∑ r : Fin d, (x r : ℝ) ^ 2
 
-private lemma normSq_eq_ip {d : ℕ} (x : Fin d → ℤ) : normSq x = ip x x := by
-  simp only [normSq, ip, sq]
-
 private lemma normSq_nonneg {d : ℕ} (x : Fin d → ℤ) : 0 ≤ normSq x :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 private lemma normSq_neg {d : ℕ} (x : Fin d → ℤ) : normSq (-x) = normSq x := by
   simp [normSq]
-
-private lemma ip_comm {d : ℕ} (x y : Fin d → ℤ) : ip x y = ip y x := by
-  simp only [ip]
-  refine Finset.sum_congr rfl fun r _ => mul_comm _ _
 
 private lemma ip_neg_right {d : ℕ} (x y : Fin d → ℤ) : ip x (-y) = -ip x y := by
   simp only [ip, Pi.neg_apply, Int.cast_neg, mul_neg, Finset.sum_neg_distrib]
@@ -2454,7 +2447,7 @@ private lemma eventually_flz_params :
   have h3 : (1 : ℝ) / Real.log (n : ℝ) ≤ 1 := (div_le_one hLpos).mpr h1
   linarith
 
-
+set_option maxHeartbeats 600000 in
 set_option maxHeartbeats 600000 in
 theorem flz_seed_H1 : OMA.R_Erdos22_erdos_22_variants_fox_loh_zhao_R1.H1 := by
   unfold OMA.R_Erdos22_erdos_22_variants_fox_loh_zhao_R1.H1

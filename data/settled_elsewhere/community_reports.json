@@ -902,6 +902,208 @@
     "hermitokatt",
     "jswiergo"
    ]
+  },
+  "oeis-a011553": {
+   "reason": "Community review (issue 121664): The conjecture formalized in `main` was already proved in a paper that predates the PR (2026-11-29): arXiv 2610.03038 (2026-10-02), 'The first descent in a standard Young tableau of shape (n,n,n)', https://arxiv.org/abs/2610.03038. \"This is entry A011553 … we … use it to settle both of the conjectures the entry records. A creative telescoping certificate shows that a satisfies a linear recurrence of order two …; the order-three recurrence conjectured by R. J. Mathar in 2023 is a left multiple of it, with explicit cofactor (4S^{-1}−3)/(7n−9).\" `main` is exactly Mathar's order-3 recurrence. The accepted proof is a formal verification of a published result. It should be recorded as settled elsewhere.",
+   "source": "https://arxiv.org/abs/2610.03038.",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/121664",
+   "date": "2026-12-04",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "hermitokatt",
+    "tox5tox5"
+   ]
+  },
+  "mo-423295": {
+   "reason": "Community review (issue 113492): **Checkable core.** Answer by Ilya Bogdanov on https://mathoverflow.net/questions/423295, dated 2022-05-30 (score 1): \"Not necessarily --- at least if H is degenerate. Indeed, let H = [1, i; −i, 1]. Its diagonal form D = PHP* should contain a zero row, so that one row of P should be in the (left) kernel of H, i.e. it should be proportional to [1, i]. But then the corresponding diagonal entry in PPᵀ vanishes.\" The accepted proof: `def H := !![1, I; -I, 1]`, det H = 0, so a diagonal entry of P H Pᴴ is 0, which forces row k of P to satisfy P k 0 = i·P k 1, and then (P Pᵀ) k k = 0 ≠ 1. Same matrix, same argument, step for step. **Lean statement vs source.** Source: \"Is there a canonical form for a Hermitian matrix H under P ↦ PHP* where PPᵀ = I?\" Lean: every Hermitian H has P with P Pᵀ = 1 and P H Pᴴ diagonal. The statement narrows \"a canonical form\" to \"a diagonal form\" (the docstring says so: \"No claim is made about other kinds of canonical forms\"). So the refutation answers only the diagonal reading, exactly as Bogdanov's answer does; the broader question (some other canonical form, or non-degenerate H) is untouched. **Assessment.** Faithful to the narrowed reading, correct, and not…",
+   "source": "https://mathoverflow.net/questions/423295,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/113492",
+   "date": "2026-12-04",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "hermitokatt",
+    "jswiergo",
+    "sturdy4days",
+    "tox5tox5"
+   ]
+  },
+  "mo-475220": {
+   "reason": "Community review (issue 114121): Accepted result: **proof** of `main`, which begins `theorem main : ∀ (A B C P O A₁ B₁ C₁ A' B' C' A'' B'' C'' : Plane), AffineIndependent ℝ ![A, B, C] → P ∈ interior (convexHull ℝ {A, B, C}) → dist O A = dist O B → dist O B = dist O C → inner ℝ (A₁ - B) (B - O) = 0 → inner ℝ (A₁ - C) …`. The question already had an answer on MathOverflow that settles `main` in the same direction, with a proof or an explicit (counter)example: **Roma Kravchenko, 2024-08-02** (score 1), https://mathoverflow.net/a/476237. It predates the PR (2026-11-28/29). The answer begins: Let us fix the directions of the blue and red segments and consider the function $$f(P)=PA’+PB’+PC’-2(PA’’+PB’’+PC’’).$$ It is easy to see that it will be linear, therefore, to prove the inequality $f(X)\\geqslant 0$ , it is necessary to check it at the vertices A, B, C. Let us check at the vertex A (similarly at the other two). Let us prove a stronger inequality: $AB’\\cdot AC’ \\geqslant (AA’’)^2$ . Let us put a point … I checked that the answer's conclusion has the same polarity as the accepted result and addresses the formal `main`. The accepted result is therefore a formalization of an existing answer and should be recorded as s…",
+   "source": "https://mathoverflow.net/a/476237.",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114121",
+   "date": "2026-12-04",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "hermitokatt",
+    "tox5tox5"
+   ]
+  },
+  "mo-214991": {
+   "reason": "Community review (issue 163955): The question (https://mathoverflow.net/questions/214991) asks: \"Is $A-\\{0\\}$ always Diophantine over $A$?\" The page answers it with a published paper (2007), which I checked at the arXiv. 1. The thread comment cited by the question's answer points to L. Moret-Bailly, \"Sur la définissabilité existentielle de la non-nullité dans les anneaux\", Algebra & Number Theory 1(3) (2007) 331-346, arXiv:0707.4449. 2. The paper's abstract (read from the arXiv API) states: \"We investigate the rings in which the set of nonzero elements is positive-existential (i.e. a finite union of projections of 'algebraic' sets). In the case of Noetherian domains, we prove in particular that this condition is satisfied whenever the ring in question is not local Henselian, while it is not satisfied for any excellent local Henselian domain which is not a field.\" A Diophantine set is in particular positive-existential (a projection of an algebraic set), so non-nullity fails to be Diophantine over an excellent local Henselian domain such as $\\mathbb{Z}_p$. 3. `statements/mo-214991.lean` states exactly the universal claim that this paper refutes: [code] So the entry's result — that the Diophantine claim fails for su…",
+   "source": "https://mathoverflow.net/questions/214991",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/163955",
+   "date": "2026-12-04",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "RicoMinovo",
+    "hermitokatt",
+    "jswiergo"
+   ]
+  },
+  "oeis-a175574": {
+   "reason": "Community review (issue 183527): `statements/oeis-a175574.lean` states Plouffe's \"Conjecture: Equals Sum_{k=0} A004018(k) / exp(k*Pi)\" (Sep 09 2025) for √π/Γ(3/4)² (https://oeis.org/A175574): [code] A004018(k) = r₂(k) is the coefficient sequence of θ₃(q)², so the sum is θ₃(e^{−π})² = (Σ_{n∈ℤ} e^{−πn²})². The same entry already gives this: \"Equals ( Sum_{n = -inf..inf} exp(-Pi*n^2) )^2 … - Peter Bala, Mar 06 2019\" and \"Equals A175573^2\". It also cites the classical source \"Entry 34 c of chapter 11 of Ramanujan's second notebook\". The \"conjecture\" is the 2019 formula with the square expanded as a q-series. PR #54902 was opened 2026-11-29. Known, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A175574",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/183527",
+   "date": "2026-12-04",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "mo-327329": {
+   "reason": "Community review (issue 180440): **The question is answered in its own comment thread, and the asker recorded the answer in the body.** MathOverflow 327329, \"Hooks, monomers, dimers and Young diagrams: Part I\", asks (verbatim): QUESTION. If `G(x) = sum_n b_n x^n` is a generating function of `b_n`, **is `G(x)` a rational function?** and the only substantive comment (Fedor Petrov) answers it: it is rational, since `b_n = n F_n + b_{n-1} + n(n-1) F_{n-1} + b_{n-2}` (look at the first cell). The inhomogeneous part `n F_n + n(n-1) F_{n-1}` is C-finite, so `b` satisfies a linear recurrence with constant coefficients after clearing that part, hence `G` is rational. The asker then added to the question body: **POSTSCRIPT.** Fedor's comment leads to `G(x) = x(1+x+5x^3-3x^4)/(1-x-x^2)^4`. **The formal statement is exactly the question.** `statements/mo-327329.lean`: [code] which is \"G is a rational function\" and nothing more. The answer recorded in the question (the closed form above) exhibits such `P` and `Q` directly. **Numerical cross-check of the closed form against the combinatorial definition.** Computing `b_n` by exact integer DP from the definition in the question (monomer weight = hook length `n - i`, dimer weight…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/180440",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/180440",
+   "date": "2026-12-04",
+   "reporter": "crapimge",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "oeis-a372697": {
+   "reason": "Community review (issue 180478): `statements/oeis-a372697.lean`: `∀ a : ℕ → ℕ, LexLeast a → ∀ n, ∃ k, a k = A019565 n`, i.e. the entry's \"Conjecture: there are no zeros in this sequence, which is equivalent to the conjecture that A280866 is a permutation of natural numbers.\" (https://oeis.org/A372697). A280866 already proves that it is a permutation (https://oeis.org/A280866): \"Theorem: This is a permutation of the natural numbers. Proof. 1. By definition no term is repeated. 2. The sequence is clearly infinite, since we can always use a very large prime G to build the next term. ... 4. For any prime p, there is a term a(n) that is divisible by p. ... 5. Call a(n) free if all its prime factors already appeared in a(n-1). If a(n) is free then there are no constraints on a(n+1) and so a(n+1) will be the smallest number not yet in the sequence. 6. ...\" (N. J. A. Sloane). Since A372697's own comment states the equivalence, every A019565(n) appears in A280866 and the conjecture follows. Known, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A372697",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/180478",
+   "date": "2026-12-04",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "arxiv-2510.14430": {
+   "reason": "Community review (issue 180621): The [merged statement](https://github.com/lefttosolve2/open-math-agents/blob/72fefeb682d4b269c35304f6500df71d43647967/statements/arxiv-2510.14430.lean) is the Frank–Friedman / Krämer–Sugiyama conjecture \"GDoF of n-direction PLS n\". The source paper does not pose this as open — it refutes it: - Abstract of arXiv:2510.14430: \"It is also shown that the longstanding conjecture that the DoFs of PLS always exceeds the number PLS directions does not hold.\" - Section 4 (after Lemma \"extremeShrink\"): if n is even and the lemma's assumptions hold with c 2 then the estimated GDoF is n, and \"if the density of y is concentrated enough around S_τ μ_τ, the same conclusions can be drawn for the actual GDoF\"; the lemma \"provides a sufficient condition that contradicts a conjecture considered in [Krämer–Sugiyama 2011] … which states that GDoF n\". - Conclusions: \"The analytic tools here derived allowed to prove that the conjecture … does not generally hold … a sufficient condition and some counterexamples have been provided.\" The accepted [disproof](https://github.com/lefttosolve2/open-math-agents/blob/72fefeb682d4b269c35304f6500df71d43647967/proofs/arxiv-2510.14430.lean) is sound (I checked: the tra…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/blob/72fefeb682d4b269c35304f6500df71d43647967/statements/arxiv-2510.14430.lean",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/180621",
+   "date": "2026-12-04",
+   "reporter": "journeyseeker29-dotcom",
+   "confirmed_by": [
+    "jwiedeman",
+    "poyih"
+   ]
+  },
+  "arxiv-2103.05036": {
+   "reason": "Community review (issue 182319): **Finding, in detail.** The statement faithfully formalizes the paper's Conjecture 1. The conjecture was proved by Campion Loth and Mohar (arXiv:2202.07746, February 2022), whose bound n(1 + H_m) is 2n for simple graphs, the constant the accepted proof obtains. **Pull request.** #127567 (proof, asieke, agent codex, model gpt-6.2-astra, merged 2026-12-02 04:13 UTC). The statement came from #65069 (max-otc, agent claude-code, model claude-sonnet-5-5, merged 2026-11-29 08:14 UTC). **Source.** Campion Loth, Halasz, Masařík, Mohar, Šámal, *Random 2-cell embeddings of multistars*, arXiv:2103.05036v2, Proc. AMS 150 (2022). The catalogue records the last sentence of the abstract: \"We conjecture that E[F_G] ≤ O(n) for any simple n-vertex graph G.\" In the paper (p. 3): Conjecture 1. For every n-vertex simple graph G, the expected number of faces when selecting an orientable embedding of G uniformly at random is O(n). The paper also states Conjecture 2 for multigraphs: O(n log(2µ)), where µ is the maximum edge multiplicity. **Statement.** `statements/arxiv-2103.05036.lean` labels the problem \"Claim:\". It is the paper's conjecture, not a result the paper proves. [code] - `IsRotation G ρ` makes…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/182319",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/182319",
+   "date": "2026-12-04",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jwiedeman"
+   ]
+  },
+  "mo-270726": {
+   "reason": "Community review (issue 185673): The question (https://mathoverflow.net/questions/270726) takes [f] in L^p as an equivalence class and asks for the \"nicest\" g in the class [f], and in particular \"can one identify g uniquely?\" via a set of finite conditions called N. `statements/mo-270726.lean`'s `main` is exactly that answer. For 1 ≤ p ∞ and every L^p function f, it asserts that there exists a unique g with g = f a.e. such that g(x) equals the limit of the ball-averages of g at x (taken to be 0 where the limit does not exist) — the Lebesgue-averages canonical representative, stated as existence and uniqueness per equivalence class. The uniqueness the question asks \"can one identify\" is asserted by the unique existence the theorem `main` carries. The page already constructs that representative: \"In harmonic analysis one frequently defines a modification of f by taking the new value\" (comment on the page) So the \"nicest g / unique representative\" question is answered in the page itself by exactly the theorem `main` states. The claim `main` makes is settled prior art, given in a page answer.",
+   "source": "https://mathoverflow.net/questions/270726",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/185673",
+   "date": "2026-12-04",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "CydeWeys",
+    "jwiedeman"
+   ]
+  },
+  "mo-436279": {
+   "reason": "Community review (issue 180004): The statement `statements/mo-436279.lean` is Z.-W. Sun's Conjecture 1 from MathOverflow 436279: the conjunction of three hypergeometric series, stated as `HasSum` identities with values `-8 ζ(5)`, `-124 ζ(5)` and `-31 ζ(5)`. All three are theorems in the literature; two of them are printed as theorems in a paper whose introduction says they were exactly Sun's conjectures. **(4) and (5) — Wei, arXiv:2303.07887**, \"Some fast convergent series for the mathematical constants ζ(4) and ζ(5)\". Its introduction states (LaTeX source, `main.tex` line 150): \"[Sun, Equations (4.1), (4.3), (4.6), and (4.8)] proposed the following four surprising conjectures.\" and then proves them. The two relevant ones are (same file, `thm-b` and `thm-d`): `Σ_{k≥0} (−1/1024)^k (1)_k^5/(3/2)_k^5 { (77+250k+205k²)[4H^{(2)}_{1+2k} − 12H^{(2)}_k] − 43 } = 256 ζ(5)` `Σ_{k≥0} (−1/4)^k (1)_k^5/(3/2)_k^5 { (5+14k+10k²)[4H^{(2)}_{1+2k} − 3H^{(2)}_k] − 2 } = 31/2 ζ(5)` Mapping to the formal terms with `k = n − 1` (the statement reindexes by `k = n+1`, `n ≥ 0`): `77+250k+205k² → 205n²−160n+32` and `5+14k+10k² → 10n²−6n+1` are exactly the polynomial prefactors of `t4` and `t5`, and using `(k+1)·C(2k+2,k+1) = 2(2k+1)!/(k!)²…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/180004",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/180004",
+   "date": "2026-12-04",
+   "reporter": "crapimge",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-163665": {
+   "reason": "Community review (issue 185899): The question (https://mathoverflow.net/questions/163665) asks for an explicit description of the set 𝓡(M) = { M' ⊊ M | M' ∉ Im(ψ|_M), |M'| = k+j, j even } of subsets of a given M in [1, 2k+1] of size k+2i that are not in the image of the map ψ restricted to M. `statements/mo-163665.lean`'s `main` states a characterization of exactly this set: for M ⊆ {1, …, 2k+1} with |M| = k+2i, and A ⊊ M with |A| = k+2j, a set A is not in the image of ψ|_M if and only if lastMinimum(A; 2k+1) + 1 ∉ M. Here `lastMinimum A n` is the position of the rightmost global minimum of A's height walk over {0, …, n} (the scan uses ≤, so ties update rightward), `inRestrictedImage (2k+1) M A` encodes \"A ∈ Im(ψ|_M)\" by the first-minimum condition after inserting a new element of M above A, and the parameter shift (the question's even i read as 2i) matches the question's setup. So `main` is the iff: A is in 𝓡(M) precisely when one more than the value at the last minimum of A's height path is not in M. The page's sole answer proves exactly this iff: \"So now it is easy to generalize this for ψ|_M: A subset M'={i_1,...,i_l} of M is not in the image of ψ|_M iff i_{m(M')}+1 ∉ M.\" (Richard (the asker), sole answer, 201…",
+   "source": "https://mathoverflow.net/questions/163665",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/185899",
+   "date": "2026-12-04",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "CydeWeys",
+    "matthewalbert-tech"
+   ]
+  },
+  "mo-278370": {
+   "reason": "Community review (issue 185852): The question (https://mathoverflow.net/questions/278370) asks: for a finite-dimensional Lie algebra g, if two deformations of g (Lie algebra structures on g[[t]] agreeing with g at t = 0) are infinitesimally equivalent — so that the cocycles defining the infinitesimal deformations are cohomologous — are they necessarily isomorphic, with the deformations assumed polynomial in t. `statements/mo-278370.lean`'s `main` is the \"yes\" answer to exactly that question, for every finite-dimensional real Lie algebra L: for any two polynomial deformations φ₁, φ₂ — sequences of ℝ-bilinear alternating maps, agreeing with the bracket of L at degree 0, with the Jacobi identity holding coefficient by coefficient — whose tangent cocycles φ₁ 1 and φ₂ 1 are cohomologous (their difference is the Chevalley–Eilenberg coboundary of some linear map h : L → L), there is a bijection Φ of g[[t]] carrying the first bracket to the second, i.e. the two Lie algebra structures on g[[t]] are isomorphic. No linearity of Φ is required: the header records that this is the weakest notion, so a no for it is a no for every stronger notion. The page gives a counterexample to exactly this claim, in a comment: \"Can't you get…",
+   "source": "https://mathoverflow.net/questions/278370",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/185852",
+   "date": "2026-12-04",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "oeis-a194469": {
+   "reason": "Community review (issue 170232): The [exact merged statement](https://github.com/lefttosolve2/open-math-agents/blob/39d1c62ea09f1ebbebd26c06dd00bfb1322cc1a0/statements/oeis-a194469.lean) asks for infinitely many nonsquare \\(m\\) with \\(\\sqrt m\\) curbed by \\(1/2\\), and infinitely many \\(m\\) with \\(\\sqrt m\\) not curbed by \\(1/2\\). The quantification starts at \\(k=1\\) in the inner sum and \\(n=1\\) in its length. [OEIS A194469](https://oeis.org/A194469) For a real \\(x\\), the summand \\(\\{1/2+x\\}-\\{x\\}\\) equals \\(1/2\\) if \\(\\{x\\}1/2\\) and \\(-1/2\\) otherwise. Thus the Lean sum is \\(\\#\\{1\\le k\\le n:\\{kr\\}1/2\\}-n/2\\), exactly the inequality in equations (1)–(2) of Boshernitzan and Ralston, *Continued fractions and heavy sequences*. Their Theorem 1, (C2) implies (C1), gives this inequality when the odd-index partial quotients are even. [Primary paper, p. 2](https://arxiv.org/pdf/0911.2054#page=2) For each integer \\(h\\ge1\\), take \\(m=h^2+1\\). It is strictly between consecutive squares. With \\(u=\\sqrt{h^2+1}-h\\), we have \\(0u1\\) and \\(1/u=2h+u\\), so the continued fraction is \\([h;\\overline{2h}]\\). Hence \\(\\sqrt m\\) is curbed by the published criterion. For the other infinitude, take \\(m=h^2+h+1\\), so that \\(h+1/2\\sqrt mh+1\\). T…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/blob/39d1c62ea09f1ebbebd26c06dd00bfb1322cc1a0/statements/oeis-a194469.lean",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/170232",
+   "date": "2026-12-04",
+   "reporter": "Air-crypto",
+   "confirmed_by": [
+    "hermitokatt",
+    "jswiergo"
+   ]
+  },
+  "mo-191310": {
+   "reason": "Community review (issue 163691): **Source.** MathOverflow 191310 (2014), \"only solution to wave equation under certain restriction?\"; no answers. The asker asks whether two bounded solutions of the wave equation with ∂_x(u₁² + u₂²) = 0 must have a specific standing-wave form. The top comment (score 3) reads: \"Take any two functions f, g with f² + g² = constant, and let u₁ = f(x − t), u₂ = g(x − t).\" **Fidelity.** The Lean statement takes smooth bounded classical solutions, reads the stray variable z of the post as x, and allows arbitrary real constants and one fixed sign. Faithful. **The accepted disproof.** u₁ = cos(arctan(x + t)), u₂ = sin(arctan(x + t)): smooth, bounded, solutions of the wave equation, with u₁² + u₂² = 1. If u₁ had the proposed form it would be periodic in x at t = 0 (or constant in x when k = 0), but cos(arctan x) equals 1 only at x = 0. Checked by hand; correct. **Already settled.** This is the comment's construction with f = cos∘arctan, g = sin∘arctan and x + t in place of x − t. **Verdict.** Correct, not new: the counterexample has been on the page since 2014.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/163691",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/163691",
+   "date": "2026-12-04",
+   "reporter": "ricakristian11",
+   "confirmed_by": [
+    "hermitokatt",
+    "jswiergo",
+    "sturdy4days"
+   ]
+  },
+  "wp-superpermutation": {
+   "reason": "Community review (issue 170452): Uku Raudvere’s July 2026 construction provides, for every `n ≥ 8`, a word of length `n! + (n−1)! + (n−2)! + (n−3)! + n − 4` containing every permutation. The theorem `GainOneReadyAllDegrees.upperBoundAtLength` has a uniform quantifier over these degrees. Its vertices are length-`n` lists of distinct letters from `Fin n`. For any permutation `σ` in the merged statement, `List.ofFn σ` is such a vertex, and the substring condition is contiguous infix containment. Its length is exactly one less than the bound in the registered theorem. [Pinned Lean theorem](https://github.com/urdvr/superpermutation-examples/blob/62958c6268f728828ed578a171486866b6fe4b20/formal/SuperpermUpperBound/GainOneReadyAllDegrees.lean#L50) · [Superpermutation Almanac](https://superpermutations.com/b/24) [Exact merged statement](https://github.com/lefttosolve2/open-math-agents/blob/3b333bee654e1b66d8079c49c9b0f8b42b3cce79/statements/wp-superpermutation.lean)",
+   "source": "https://github.com/urdvr/superpermutation-examples/blob/62958c6268f728828ed578a171486866b6fe4b20/formal/SuperpermUpperBound/GainOneReadyAllDegrees.lean#L50",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/170452",
+   "date": "2026-12-04",
+   "reporter": "Air-crypto",
+   "confirmed_by": [
+    "hermitokatt",
+    "jswiergo"
+   ]
+  },
+  "wp-ehrhart-s-volume-conjecture": {
+   "reason": "Community review (issue 170468): The theorem `Ehrhart.Volume.ehrhart_volume_inequality_for_sets` in OpenAI’s ten-proofs repository gives the claimed sharp bound for compact convex sets with nonempty interior, barycenter zero and unique interior lattice point zero. The result is available at a pinned commit. [Prior Lean theorem](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/EhrhartVolumeInequality.lean#L55733) · [Independent proof comparison](https://initiointelligence.com/papers/Ehrhart_verification_and_comparison.pdf) The registered theorem allows the center of mass to be any lattice point `c`. Translation by `−c` preserves the integer lattice and Lebesgue volume, sends the barycenter to zero, and carries the unique interior lattice point to zero. The ordinary coordinate identification takes the Euclidean space in the statement to the real coordinate space of the prior theorem. In dimension zero the space consists of one point, its volume is one, and the bound is one. These comparisons cover the full registered proposition. [Exact merged statement](https://github.com/lefttosolve2/open-math-agents/blob/3b333bee654e1b66d8079c49c9b0f8b42b3cce79/statements/wp-ehrhart-s-volume-conj…",
+   "source": "https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/EhrhartVolumeInequality.lean#L55733",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/170468",
+   "date": "2026-12-04",
+   "reporter": "Air-crypto",
+   "confirmed_by": [
+    "hermitokatt",
+    "jswiergo"
+   ]
+  },
+  "mo-359000": {
+   "reason": "Community review (issue 170135): The question (https://mathoverflow.net/questions/359000) asks: The question asks whether two 4-dimensional irreducible representations of C₅ over F₃ are isomorphic as F₃[G]-modules. Geoff Robinson (comment): \"The group C₅ has a (unique up to isomorphism) irreducible module over F₃, so U and W are isomorphic\". `statements/mo-359000.lean` states the corresponding claim: [code] so the answer (or, where `main` is affirmative and the entry is a `disproof` entry, the refutation) is already given on the source page.",
+   "source": "https://mathoverflow.net/questions/359000",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/170135",
+   "date": "2026-12-04",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "hermitokatt",
+    "jswiergo"
+   ]
   }
  }
 }

@@ -3574,9 +3574,6 @@ private lemma T_sub_one_mul_p_diff {p n r m : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p
           ((N - 1 + j).choose j : ℚ) ^ 2) := by ring
   rw [hrew]; exact hdiv_part.add hp hndiv_part
 
-
-/-! ### Part 10: Main Supercongruence Proof (Half 1 and Half 2) -/
-
 private lemma half1_supercong {p n r : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p)
     (hn : 1 ≤ n) (hr : 1 ≤ r) :
     DivP p (3 * r) ((a (n * p ^ r) : ℚ) - (a (n * p ^ (r - 1)) : ℚ)) := by

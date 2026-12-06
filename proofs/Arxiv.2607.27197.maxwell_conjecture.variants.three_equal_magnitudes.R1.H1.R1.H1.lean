@@ -5,13 +5,11 @@ import OMAReductions.R_Arxiv_2607_27197_maxwell_conjecture_variants_three_equal_
 
 theorem OMA.solution : OMA.R_Arxiv_2607_27197_maxwell_conjecture_variants_three_equal_magnitudes_R1_H1_R1.H1 := by
   intro q u w hw hq heq p ⟨hnz, h1, h2⟩
-  simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons] at h1 h2
   have hn0 := hnz 0
   have hn1 := hnz 1
   have hn2 := hnz 2
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons] at hn0 hn1 hn2
+  simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons] at h1 h2 hn0 hn1 hn2
   rw [heq 1 0, heq 2 0] at h1 h2
   set Q := q 0 with hQ
   have hQ0 : Q ≠ 0 := hq 0
@@ -47,3 +45,4 @@ theorem OMA.solution : OMA.R_Arxiv_2607_27197_maxwell_conjecture_variants_three_
       _ = _ := by rw [e1]; ring
   · calc p.2 = p.2 * C / C := by field_simp
       _ = _ := by rw [e2]; ring
+

@@ -177,10 +177,6 @@ theorem no_degree_two_endomorphism :
   obtain ⟨H, hj⟩ := (primeDegreeEndomorphism_iff_veluPreservesJ _ _).mp h
   exact zeroModel_no_velu_preservesJ H hj
 
-/-- The counterexample has an order-two kernel with a nonsingular quotient that changes
-the j-invariant. Its nonidentity point has coordinates `(-1, 0)`. -/
-private noncomputable abbrev specialModel : WeierstrassCurve Field121 := shortModel 1 0
-
 private instance {F : Type*} [Field F] [CharP F 11] :
     (shortModel (1 : F) 0).IsElliptic := by
   refine ⟨isUnit_iff_ne_zero.mpr ?_⟩
@@ -189,6 +185,7 @@ private instance {F : Type*} [Field F] [CharP F 11] :
   exact natCast_ne_zero_char11 64 (by decide)
 
 end OMA.S_mo_232844
+
 open OMA.S_mo_232844 in
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_232844.main) := by
   intro h
